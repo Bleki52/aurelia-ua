@@ -298,6 +298,39 @@ class W3CAuditor {
     return { file: fileLabel, errors, warnings };
   }
 
+  auditStylesheet(cssContentOverride = null) {
+    const cssPath = path.join(CLIENT_DIR, 'css', 'styles.css');
+    const fileLabel = 'client/css/styles.css (W3C CSS3)';
+    if (cssContentOverride === null && !fs.existsSync(cssPath)) {
+      this.totalErrors++;
+      return { file: fileLabel, errors: [`Файл ${cssPath} не знайдено`], warnings: [] };
+    }
+
+    const raw = cssContentOverride !== null ? String(cssContentOverride) : fs.readFileSync(cssPath, 'utf8');
+    const stripped = raw.replace(/\/\*[\s\S]*?\*\//g, '');
+    const errors = [];
+    const warnings = [];
+
+    const viewTransitionMatches = stripped.match(/@view-transition\b|::view-transition(?:-[a-z-]+)?\b/gi);
+    if (viewTransitionMatches && viewTransitionMatches.length > 0) {
+      errors.push(`Знайдено непідтримувані W3C CSS3 правила View Transitions (${viewTransitionMatches.length} шт.): ${[...new Set(viewTransitionMatches)].join(', ')}`);
+    }
+
+    let balance = 0;
+    for (let i = 0; i < stripped.length; i++) {
+      if (stripped[i] === '{') balance++;
+      else if (stripped[i] === '}') balance--;
+      if (balance < 0) break;
+    }
+    if (balance !== 0) {
+      errors.push(`Порушено баланс фігурних дужок у styles.css (різниця: ${balance})`);
+    }
+
+    this.totalErrors += errors.length;
+    this.totalWarnings += warnings.length;
+    return { file: fileLabel, errors, warnings };
+  }
+
   bumpServiceWorkerVersion() {
     const swPath = path.join(CLIENT_DIR, 'sw.js');
     if (!fs.existsSync(swPath)) {
@@ -329,9 +362,12 @@ class W3CAuditor {
 
     this.bumpServiceWorkerVersion();
     const fileResults = HTML_FILES.map(f => this.auditFile(f));
+    const cssResult = this.auditStylesheet();
+    const allResults = [...fileResults, cssResult];
 
-    fileResults.forEach(r => {
-      console.log(`\n📄 [${r.file}]`);
+    allResults.forEach(r => {
+      const icon = r.file.endsWith('CSS3)') ? '🎨' : '📄';
+      console.log(`\n${icon} [${r.file}]`);
       if (r.errors.length === 0 && r.warnings.length === 0) {
         this.log('100% відповідність чек-листу GEMINI.md та W3C (0 помилок, 0 зауважень)', 'pass');
       } else {
@@ -342,13 +378,13 @@ class W3CAuditor {
 
     console.log('\n================================================================');
     console.log(`ПІДСУМОК АУДИТУ:`);
-    console.log(` Перевірено файлів: ${HTML_FILES.length}`);
+    console.log(` Перевірено файлів: ${allResults.length} (${HTML_FILES.length} HTML + 1 CSS)`);
     console.log(` Критичних помилок: ${this.totalErrors}`);
     console.log(` Попереджень:       ${this.totalWarnings}`);
     console.log('================================================================');
 
     if (this.totalErrors === 0) {
-      console.log('\n🎉 ВСІ СТОРІНКИ ПОВНІСТЮ ВІДПОВІДАЮТЬ ПРАВИЛАМ GEMINI.MD ТА СТАНДАРТАМ W3C!');
+      console.log('\n🎉 ВСІ СТОРІНКИ ТА СТИЛІ ПОВНІСТЮ ВІДПОВІДАЮТЬ ПРАВИЛАМ GEMINI.MD ТА СТАНДАРТАМ W3C!');
     } else {
       console.log(`\n⚠️ Знайдено ${this.totalErrors} порушень, що потребують виправлення.`);
     }

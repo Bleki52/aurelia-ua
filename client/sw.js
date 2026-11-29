@@ -6,7 +6,7 @@
  * ============================================================================
  */
 
-const CACHE_NAME = 'aurelia-ua-v1794850607989';
+const CACHE_NAME = 'aurelia-ua-v1795954554501';
 
 const PRECACHE_ASSETS = [
   './',

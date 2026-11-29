@@ -146,7 +146,6 @@ html,
 body {
   max-width: 100%;
   overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
 }
 
 html {
@@ -265,7 +264,7 @@ body.is-locked {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -404,7 +403,6 @@ button {
   height: var(--header-height);
   background-color: var(--bg-glass);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
   transform-origin: center top;
   will-change: transform, opacity, filter;
@@ -586,7 +584,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.04em;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--accent-gold);
+  border: 1px solid transparent;
   background-color: var(--accent-gold);
   color: var(--text-inverse);
   transition: all var(--transition-fast);
@@ -595,7 +593,7 @@ button {
 }
 
 .btn-auth:hover {
-  border-color: var(--accent-gold-hover);
+  border-color: transparent;
   background-color: var(--accent-gold-hover);
 }
 
@@ -625,7 +623,7 @@ button {
 .btn-pwa-install:hover {
   background-color: var(--accent-gold);
   color: var(--text-inverse);
-  border-color: var(--accent-gold);
+  border-color: transparent;
   transform: translateY(-1px);
 }
 
@@ -739,7 +737,7 @@ button {
 .offline-status-badge.is-visible {
   transform: translateX(-50%) translateY(0);
   opacity: 1;
-  pointer-events: auto;
+  pointer-events: all;
 }
 
 .offline-status-badge.is-hidden {
@@ -761,7 +759,6 @@ button {
   font-weight: 700;
   color: var(--text-primary);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .offline-status-badge.is-offline .offline-badge-content {
@@ -953,7 +950,6 @@ button {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -980,7 +976,6 @@ button {
   font-size: 0.72rem;
   font-weight: 600;
   transition: color var(--transition-fast), transform var(--transition-fast);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .bottom-nav-item .icon {
@@ -1135,12 +1130,10 @@ h3 {
 .btn-primary {
   background-color: var(--accent-gold);
   color: var(--text-inverse);
-  border-color: var(--accent-gold);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-gold-hover);
-  border-color: var(--accent-gold-hover);
   transform: translateY(-1px);
 }
 
@@ -1225,14 +1218,9 @@ h3 {
   gap: 8px;
   overflow-x: auto;
   padding: 4px 4px 8px 4px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  scrollbar-width: thin;
   width: 100%;
   max-width: 100%;
-}
-
-.filter-bar::-webkit-scrollbar {
-  display: none;
 }
 
 .filter-btn {
@@ -1260,7 +1248,7 @@ h3 {
 .filter-btn.is-active {
   background-color: var(--accent-gold);
   color: var(--text-inverse);
-  border-color: var(--accent-gold);
+  border-color: transparent;
   box-shadow: var(--shadow-gold);
 }
 
@@ -1434,7 +1422,7 @@ h3 {
 .card-qr-badge-btn:hover {
   background-color: var(--accent-gold);
   color: var(--text-inverse);
-  border-color: var(--accent-gold);
+  border-color: transparent;
 }
 
 .card-program-name {
@@ -1966,7 +1954,6 @@ h3 {
 .table-responsive {
   width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -2025,7 +2012,6 @@ h3 {
   z-index: 200;
   background-color: rgba(8, 8, 10, 0.85);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2040,7 +2026,7 @@ h3 {
 .modal-backdrop.is-open {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
+  pointer-events: all;
 }
 
 .modal-backdrop.is-closing {
@@ -2642,7 +2628,7 @@ h3 {
 .store-verify-link:hover {
   background-color: var(--accent-gold);
   color: var(--text-inverse);
-  border-color: var(--accent-gold);
+  border-color: transparent;
   transform: translateY(-1px);
 }
 
@@ -4110,14 +4096,9 @@ h3 {
   gap: 8px;
   overflow-x: auto;
   padding: 4px 2px 8px 2px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  scrollbar-width: thin;
   width: 100%;
   max-width: 100%;
-}
-
-.macro-categories-bar::-webkit-scrollbar {
-  display: none;
 }
 
 .macro-cat-btn {
@@ -4153,7 +4134,7 @@ h3 {
 
 .macro-cat-btn.is-active {
   background-color: var(--accent-gold);
-  border-color: var(--accent-gold);
+  border-color: transparent;
   color: var(--text-inverse);
   box-shadow: var(--shadow-gold);
 }
@@ -4176,14 +4157,9 @@ h3 {
   gap: 8px;
   overflow-x: auto;
   padding: 4px 4px 8px 4px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  scrollbar-width: thin;
   width: 100%;
   max-width: 100%;
-}
-
-.sub-categories-bar::-webkit-scrollbar {
-  display: none;
 }
 
 .sub-cat-chip {
@@ -4731,7 +4707,6 @@ h3 {
 .best-price-badge,
 .card-category-tag,
 .card-note-box {
-  border-color: transparent;
   border-width: 0;
   border-style: none;
 }
@@ -4975,11 +4950,7 @@ h3 {
   transform: scale(0.98);
 }
 
-/* 20d. Cross-Page View Transitions & Main Slide Choreography */
-@view-transition {
-  navigation: auto;
-}
-
+/* 20d. Cross-Page Main Slide Choreography */
 @keyframes aureliaSlideOutLeft {
   0% {
     opacity: 1;
@@ -5044,14 +5015,6 @@ h3 {
   }
 }
 
-::view-transition-old(root) {
-  animation: aureliaSlideOutLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-::view-transition-new(root) {
-  animation: aureliaSlideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 main {
   transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
@@ -5101,8 +5064,6 @@ main.page-slide-exit-right {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root),
   main.page-slide-enter-from-right,
   main.page-slide-enter-from-left,
   .is-switching-blur {
@@ -5343,7 +5304,6 @@ body,
   padding-inline: max(4vw, calc((100vw - 108rem) / 2));
   background-color: rgba(11, 13, 18, 0.38);
   backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
 }
 
 [data-theme="light"] .modal-backdrop.header-dropdown-modal {
@@ -5439,7 +5399,7 @@ body.has-header-dropdown .site-header {
   filter: none !important;
   transform: none !important;
   opacity: 1 !important;
-  pointer-events: auto;
+  pointer-events: all;
 }
 
 body.has-header-dropdown main,
@@ -5854,7 +5814,7 @@ body.has-header-dropdown .mobile-bottom-nav {
 
 .price-preset-chip.is-active {
   background-color: var(--accent-gold);
-  border-color: var(--accent-gold);
+  border-color: transparent;
   color: var(--text-inverse);
 }
 
@@ -6219,7 +6179,7 @@ body.has-header-dropdown .mobile-bottom-nav {
 .impersonation-exit-btn {
   background-color: var(--text-inverse);
   color: var(--accent-gold);
-  border: 1px solid var(--text-inverse);
+  border: 1px solid transparent;
   min-height: 2.25rem;
   padding: 0.35rem 0.9rem;
   font-size: var(--text-xs);
